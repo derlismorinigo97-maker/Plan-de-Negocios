@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ecostar – Informe ejecutivo actualizado</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #13293d; --teal: #0f7a6c; --ink: #191919; --ink2: #555c63; --line: #d9dee3;
+    --zebra: #f1f5f4; --red: #c62828; --ok: #0f7a6c; --soft: #e8f2f0;
+  }
+  body { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; color: var(--ink); }
+  .page { width: 13.333in; height: 7.5in; position: relative; padding: 0.42in 0.55in 0.5in; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .page::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 7px; background: var(--teal); }
+  .top { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .02em; }
+  .top .org { color: var(--teal); font-weight: 700; }
+  .top .conf { color: var(--ink2); }
+  h1 { font-size: 31px; color: var(--navy); margin-top: 14px; line-height: 1.12; }
+  .sub { font-size: 16px; color: var(--ink2); margin-top: 7px; }
+  .foot { position: absolute; left: .55in; right: .55in; bottom: .22in; display: flex; justify-content: space-between;
+          font-size: 9.5px; color: var(--ink2); border-top: 1px solid var(--line); padding-top: 6px; }
+  .grid { display: grid; gap: 26px; margin-top: 20px; }
+  h2 { font-size: 15px; color: var(--navy); padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { background: var(--navy); color: #fff; font-weight: 700; text-align: right; padding: 7px 9px; font-size: 11.5px; }
+  th:first-child, td:first-child { text-align: left; }
+  td { padding: 5.5px 9px; text-align: right; border-bottom: 1px solid #e6eaed; }
+  tr:nth-child(even) td { background: var(--zebra); }
+  td.ref { color: var(--ink2); font-size: 11.5px; }
+  .bad { color: var(--red); font-weight: 700; }
+  .good { color: var(--ok); font-weight: 700; }
+  .strong td { font-weight: 700; }
+  .panel { background: var(--navy); color: #fff; padding: 20px 22px; }
+  .panel .big { font-size: 40px; font-weight: 700; color: #9fd8cc; line-height: 1; }
+  .panel .cap { font-size: 13px; margin-top: 6px; color: #dfe7ec; line-height: 1.35; }
+  .panel hr { border: 0; border-top: 1px solid #3a5166; margin: 14px 0; }
+  .panel .mid { font-size: 26px; font-weight: 700; color: #fff; }
+  .panel .alert { color: #ffb4a9; }
+  p.txt { font-size: 13px; line-height: 1.45; }
+  .note { font-size: 10px; color: var(--ink2); line-height: 1.4; margin-top: 7px; }
+  .card { border-left: 4px solid var(--teal); background: #f6f9f8; padding: 9px 12px; margin-bottom: 9px; }
+  .card b.t { display: block; font-size: 13.5px; color: var(--navy); margin-bottom: 3px; }
+  .card span { font-size: 12px; line-height: 1.4; display: block; }
+  .card span.n { display: inline; font-size: 13.5px; }
+  td.ref, th { white-space: nowrap; }
+  .t2 td { padding: 4.5px 9px; }
+  .card .n { color: var(--teal); font-weight: 700; margin-right: 4px; }
+  .callout { margin-top: 10px; font-size: 12.5px; color: var(--red); font-weight: 700; line-height: 1.4; }
+  ul.b { list-style: none; font-size: 12.3px; line-height: 1.42; }
+  ul.b li { padding-left: 14px; position: relative; margin-bottom: 6px; }
+  ul.b li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; background: var(--teal); }
+  ul.b.r li::before { background: var(--red); }
+  .decision { background: var(--navy); color: #fff; padding: 13px 16px; margin-top: 12px; }
+  .decision h3 { font-size: 13.5px; color: #9fd8cc; margin-bottom: 6px; }
+  .decision ol { font-size: 12px; line-height: 1.45; padding-left: 17px; }
+  .chart-title { font-size: 12.5px; color: var(--ink2); margin-bottom: 4px; }
+  .legend { font-size: 11px; color: var(--ink2); display: flex; gap: 16px; margin-top: 4px; }
+  .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+</style>
+<style>
+  .card span.n { display:inline; }
+  td.ref, th { white-space: nowrap; }
+  .kpis { display:flex; gap:18px; margin-top:14px; }
+  .kpis div .v { font-size:28px; font-weight:700; color:#fff; }
+  .kpis div .l { font-size:12px; color:#dfe7ec; line-height:1.3; }
+  .was { color:#9fb3c2; font-size:11.5px; }
+  tr.gray td { color:#7a828a; font-size:11.5px; }
+  .esc { border:1px solid var(--line); border-top:4px solid var(--teal); padding:10px 13px; }
+  .esc .tag { font-size:11px; color:var(--teal); font-weight:700; letter-spacing:.03em; }
+  .esc h4 { font-size:15px; color:var(--navy); margin:3px 0 4px; }
+  .esc p { font-size:12px; line-height:1.4; }
+  .esc.e2 { border-top-color: var(--navy); }
+  .mini { border:1px solid var(--line); padding:9px 12px; }
+  .mini h4 { font-size:13px; color:var(--navy); margin-bottom:3px; }
+  .mini p { font-size:11.5px; line-height:1.38; }
+  .bar { background:var(--navy); color:#fff; font-size:13px; font-weight:700; padding:10px 14px; margin-top:10px; }
+  .bar span { color:#9fd8cc; }
+  .t3 td { padding:4.3px 8px; font-size:12px; } .t3 th { padding:6px 8px; font-size:11px; }
+  .hl { background:#e8f2f0 !important; }
+</style>
+</head>
+<body>
+<!-- ============================ HOJA 1 ============================ -->
+<section class="page">
+  <div class="top"><span class="org">CIE S.A. &nbsp;/&nbsp; MAQUILA ECOSTAR &nbsp;/&nbsp; DICIEMBRE 2026</span><span class="conf">CONFIDENCIAL · USO INTERNO</span></div>
+  <h1>Con las mejoras incorporadas, el caso base proyecta utilidades desde 2028</h1>
+  <div class="sub">La revisión del 26 de noviembre adelanta un año las utilidades y es el punto de partida para evaluar los dos escenarios.</div>
+
+  <div class="grid" style="grid-template-columns: 1.55fr 1fr; margin-top:24px;">
+    <div>
+      <h2>Caso base revisado en USD millones</h2>
+      <table>
+        <tr><th>Indicador</th><th>2026 est.</th><th>2027</th><th>2028</th><th>2029</th></tr>
+        <tr><td>Ventas</td><td>0,15</td><td>5,30</td><td>8,52</td><td><b>10,73</b></td></tr>
+        <tr><td>Resultado neto</td><td>−0,93</td><td>−0,49</td><td class="good">0,27</td><td><b>1,10</b></td></tr>
+        <tr class="gray"><td>Resultado neto al 30/11 (referencia)</td><td>−0,95</td><td>−0,82</td><td>−0,27</td><td>0,42</td></tr>
+      </table>
+
+      <p class="txt" style="margin-top:14px;"><b>Mejoras incorporadas:</b> cobro a 90 días; precio de caja 2027 +5% (USD 45,29 → 47,55); costo variable de caja −5,6% (chapa de 27,84 kg e ítems, tintas y embalaje −10%); 58.742 cajas en 2027; préstamos de corto plazo ajustados a la necesidad de caja.</p>
+      <p class="txt" style="margin-top:8px;">El modelo sigue suponiendo que se vende toda la producción, con precios +4% anual desde 2028 y costos variables +2% anual desde 2027.</p>
+      <p class="txt" style="margin-top:8px;color:var(--red);font-weight:700;">En 2028, el margen de contribución de cajas sube a 22,3% (13,6% al 30/11), pero sigue lejos del 36,6% del plan inicial. Gabinetes: 44,4%.</p>
+    </div>
+
+    <div class="panel">
+      <div style="font-size:16px;font-weight:700;">Rentabilidad del caso base revisado</div>
+      <div class="big" style="margin-top:16px;">USD 8,53 M</div>
+      <div class="cap">VAN a una tasa de corte de 9,28% <span class="was">(5,17 M al 30/11)</span></div>
+      <hr>
+      <div class="kpis">
+        <div><div class="v">32,2%</div><div class="l">TIR del proyecto<br><span class="was">(22,05% al 30/11)</span></div></div>
+        <div><div class="v">6,0 años</div><div class="l">Recuperación descontada<br><span class="was">(8,0 años al 30/11)</span></div></div>
+      </div>
+      <hr>
+      <div class="cap" style="color:#ffb4a9;font-weight:700;">La rentabilidad mejora, pero el proyecto sigue financiado casi solo con deuda: ver hoja 2.</div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Plan de Negocios e Informe Ejecutivo de Ecostar · Revisión RV4 al 30/11/2026, con ajustes del 26/11</span><span>1</span></div>
+</section>
+
+<!-- ============================ HOJA 2 ============================ -->
+<section class="page">
+  <div class="top"><span class="org">CIE S.A. &nbsp;/&nbsp; MAQUILA ECOSTAR</span><span class="conf">CONFIDENCIAL · USO INTERNO</span></div>
+  <h1>Costos de operación y exposición de CIE</h1>
+  <div class="sub">El costo mensual promedio de 2027 baja a USD 134.019, incluidos los gastos financieros. La deuda sigue siendo la principal exposición.</div>
+
+  <div class="grid" style="grid-template-columns: 1.45fr 1fr;">
+    <div>
+      <h2>Costos seleccionados de Ecostar en USD</h2>
+      <table>
+        <tr><th>Concepto</th><th>2026 est.</th><th>2027</th><th>2028</th></tr>
+        <tr><td>Nómina directa e indirecta</td><td>185.047</td><td>646.493</td><td>748.537</td></tr>
+        <tr><td>Costos fijos de producción</td><td>168.592</td><td>300.598</td><td>314.628</td></tr>
+        <tr><td>Costos fijos de administración</td><td>43.661</td><td>110.077</td><td>113.151</td></tr>
+        <tr><td class="bad">Gastos financieros</td><td class="bad">180.922</td><td class="bad">551.063</td><td class="bad">620.196</td></tr>
+        <tr class="strong"><td>Total del período</td><td>578.222</td><td>1.608.232</td><td>1.796.511</td></tr>
+        <tr class="strong"><td>Promedio mensual</td><td>72.278</td><td>134.019</td><td>149.709</td></tr>
+      </table>
+      <p class="note">2026 considera ocho meses de producción. Las cifras excluyen materia prima, insumos, logística de importación y otros costos de producción. Al 30/11, los gastos financieros eran 571.688 en 2027 y 716.721 en 2028.</p>
+      <p class="txt" style="margin-top:12px;"><b>Por qué pesan los gastos financieros:</b> el arranque y el capital de trabajo (USD 2,9 M en 2027: cuentas por cobrar y stock de materia prima pagado a la entrega) se financian con préstamos de corto plazo que se renuevan. Los socios solo aportaron USD 0,2 M.</p>
+    </div>
+
+    <div>
+      <h2>Financiamiento y liquidez</h2>
+      <div style="font-size:28px;font-weight:700;color:var(--teal);">USD 3,00 M</div>
+      <div style="font-size:12.5px;margin-bottom:9px;">Préstamo vigente financiado íntegramente por CIE.</div>
+      <div style="border-top:1px solid var(--line);padding-top:8px;font-size:28px;font-weight:700;color:var(--navy);">USD 5,78 M</div>
+      <div style="font-size:12.5px;margin-bottom:9px;">Déficit máximo antes de financiamiento, en agosto de 2027 (USD 6,35 M en junio de 2028 al 30/11).</div>
+      <div style="border-top:1px solid var(--line);padding-top:8px;font-size:28px;font-weight:700;color:var(--red);">97%</div>
+      <div style="font-size:12.5px;margin-bottom:9px;">de endeudamiento en 2027: USD 6,2 M de deuda frente a USD 0,2 M de capital (31 veces).</div>
+      <div style="border-top:1px solid var(--line);padding-top:8px;font-size:14px;font-weight:700;color:var(--red);">Cobertura de deuda por flujo operativo</div>
+      <div style="font-size:12.5px;color:var(--red);">0,30x en 2028, 0,88x en 2029 y recién 1,29x en 2030, frente a una referencia de 1,20x (al 30/11: 1,10x en 2031).</div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Plan de Negocios e Informe Ejecutivo de Ecostar · Revisión RV4 al 30/11/2026, con ajustes del 26/11</span><span>2</span></div>
+</section>
+
+<!-- ============================ HOJA 3 ============================ -->
+<section class="page">
+  <div class="top"><span class="org">CIE S.A. &nbsp;/&nbsp; MAQUILA ECOSTAR</span><span class="conf">CONFIDENCIAL · USO INTERNO</span></div>
+  <h1>Dos escenarios: solo con USD 2,0 M de capital se cumplen los indicadores</h1>
+  <div class="sub">La mejora operativa recupera la rentabilidad. Para cumplir la cobertura y el endeudamiento hace falta, además, más capital de los socios.</div>
+
+  <div class="grid" style="grid-template-columns: 1fr 1fr; gap:18px; margin-top:14px;">
+    <div class="esc"><div class="tag">ESCENARIO 1</div><h4>Mejora operativa y comercial</h4>
+      <p>Precio de cajas según la formación de precios (margen objetivo de 10%): +25% en 2027, +22% en 2028 y +19% en 2029, bajando a +9% en 2035. Cobro en 60 días desde 2027. Mismo volumen y mix.</p></div>
+    <div class="esc e2"><div class="tag" style="color:var(--navy)">ESCENARIO 2</div><h4>Mejora operativa con más capital</h4>
+      <p>Las mismas mejoras del escenario 1 más un aporte adicional de los socios, que cancela primero deuda de corto plazo y luego prepaga el largo plazo. Se comparan dos propuestas de aporte.</p></div>
+  </div>
+
+  <table class="t3" style="margin-top:12px;">
+    <tr><th>Indicador (USD)</th><th>Meta</th><th>Caso base revisado</th><th>Esc. 1: mejora operativa</th><th>Esc. 2a: + aportes USD 0,94 M</th><th>Esc. 2b: + aporte USD 2,0 M</th></tr>
+    <tr><td>Capital aportado por los socios (total)</td><td class="ref"></td><td>0,20 M</td><td>0,20 M</td><td>1,14 M (2027–2028)</td><td class="hl">2,20 M (ene-27)</td></tr>
+    <tr><td>Cobertura de deuda 2028 (flujo operativo / servicio)</td><td class="ref">≥ 1,20x</td><td class="bad">0,30x</td><td class="bad">1,05x</td><td class="bad">1,13x</td><td class="good hl">1,29x</td></tr>
+    <tr><td>Deuda / capital aportado, 2027</td><td class="ref">≤ 1,5x</td><td class="bad">31,0x</td><td class="bad">25,5x</td><td class="bad">5,8x</td><td class="good hl">1,3x</td></tr>
+    <tr><td>Endeudamiento: deuda / (deuda + capital), 2027</td><td class="ref">≤ 60%</td><td class="bad">97%</td><td class="bad">96%</td><td class="bad">85%</td><td class="good hl">57%</td></tr>
+    <tr><td>Gastos financieros 2026–2035</td><td class="ref"></td><td>2,41 M</td><td>1,41 M</td><td>1,11 M</td><td class="hl"><b>0,79 M</b></td></tr>
+    <tr><td>Deuda al cierre de 2027 / año en que se cancela</td><td class="ref"></td><td>6,20 M / 2032</td><td>5,10 M / 2030</td><td>4,48 M / 2030</td><td class="hl">2,90 M / 2029</td></tr>
+    <tr><td>Resultado 2027</td><td class="ref"></td><td class="bad">−0,49 M</td><td>0,21 M</td><td>0,26 M</td><td class="hl">0,41 M</td></tr>
+    <tr><td>VAN / TIR del accionista (Ke 16,32%)</td><td class="ref"></td><td>4,17 M / 72%</td><td>6,21 M / 79%</td><td>5,84 M / 54%</td><td class="hl">5,33 M / 40%</td></tr>
+  </table>
+  <p class="note" style="margin-top:5px;">VAN del proyecto: 8,53 M en el caso base revisado y 13,83 M en los escenarios 1 y 2, porque no depende del financiamiento. La propuesta 2a son los aportes ya planteados (567.782 en 2027 y 371.928 en 2028). Ningún escenario cubre la deuda en 2027, por el arranque y el capital de trabajo, así que la cobertura se exige desde 2028. Cálculo con el motor de la hoja 1.12 de RV4, que no recalcula dividendos ni IRE y supone que el volumen no cambia con el precio. La cobertura de 1,20x es la referencia bancaria del modelo; las metas de endeudamiento las propone Planificación Financiera.</p>
+
+  <div class="grid" style="grid-template-columns: 1fr 1fr 1fr; gap:14px; margin-top:8px;">
+    <div class="mini"><h4>Condición del aporte</h4><p>El precio de las cajas es la palanca crítica: sin él, el aporte y la cobranza dejan la cobertura de 2028 en 0,48x. Confirmar el precio con el cliente antes de desembolsar.</p></div>
+    <div class="mini"><h4>Independencia de CIE en enero de 2027</h4><p>Organizar la operación de forma independiente. Con el aporte, la deuda baja de USD 5,1 M a 2,9 M en 2027, lo que reduce la exposición del préstamo de CIE.</p></div>
+    <div class="mini"><h4>Responsable de la operación</h4><p>Designar a una persona con experiencia dirigiendo un negocio y con responsabilidad por los resultados de Ecostar.</p></div>
+  </div>
+  <div class="bar">Recomendación al CEO: <span>escenario 2b</span>, con un aporte de USD 2,0 M en enero de 2027, sujeto a confirmar el precio de cajas, y deuda con gracia en 2027 y cobertura ≥ 1,20x desde 2028.</div>
+
+  <div class="foot"><span>Plan de Negocios e Informe Ejecutivo de Ecostar · Revisión RV4 al 30/11/2026, con ajustes del 26/11</span><span>3</span></div>
+</section>
+</body>
+</html>
