@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ecostar – Indicadores financieros y aumento de capital</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #13293d; --teal: #0f7a6c; --ink: #191919; --ink2: #555c63; --line: #d9dee3;
+    --zebra: #f1f5f4; --red: #c62828; --ok: #0f7a6c; --soft: #e8f2f0;
+  }
+  body { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; color: var(--ink); }
+  .page { width: 13.333in; height: 7.5in; position: relative; padding: 0.42in 0.55in 0.5in; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .page::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 7px; background: var(--teal); }
+  .top { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .02em; }
+  .top .org { color: var(--teal); font-weight: 700; }
+  .top .conf { color: var(--ink2); }
+  h1 { font-size: 31px; color: var(--navy); margin-top: 14px; line-height: 1.12; }
+  .sub { font-size: 16px; color: var(--ink2); margin-top: 7px; }
+  .foot { position: absolute; left: .55in; right: .55in; bottom: .22in; display: flex; justify-content: space-between;
+          font-size: 9.5px; color: var(--ink2); border-top: 1px solid var(--line); padding-top: 6px; }
+  .grid { display: grid; gap: 26px; margin-top: 20px; }
+  h2 { font-size: 15px; color: var(--navy); padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { background: var(--navy); color: #fff; font-weight: 700; text-align: right; padding: 7px 9px; font-size: 11.5px; }
+  th:first-child, td:first-child { text-align: left; }
+  td { padding: 5.5px 9px; text-align: right; border-bottom: 1px solid #e6eaed; }
+  tr:nth-child(even) td { background: var(--zebra); }
+  td.ref { color: var(--ink2); font-size: 11.5px; }
+  .bad { color: var(--red); font-weight: 700; }
+  .good { color: var(--ok); font-weight: 700; }
+  .strong td { font-weight: 700; }
+  .panel { background: var(--navy); color: #fff; padding: 20px 22px; }
+  .panel .big { font-size: 40px; font-weight: 700; color: #9fd8cc; line-height: 1; }
+  .panel .cap { font-size: 13px; margin-top: 6px; color: #dfe7ec; line-height: 1.35; }
+  .panel hr { border: 0; border-top: 1px solid #3a5166; margin: 14px 0; }
+  .panel .mid { font-size: 26px; font-weight: 700; color: #fff; }
+  .panel .alert { color: #ffb4a9; }
+  p.txt { font-size: 13px; line-height: 1.45; }
+  .note { font-size: 10px; color: var(--ink2); line-height: 1.4; margin-top: 7px; }
+  .card { border-left: 4px solid var(--teal); background: #f6f9f8; padding: 9px 12px; margin-bottom: 9px; }
+  .card b.t { display: block; font-size: 13.5px; color: var(--navy); margin-bottom: 3px; }
+  .card span { font-size: 12px; line-height: 1.4; display: block; }
+  .card span.n { display: inline; font-size: 13.5px; }
+  td.ref, th { white-space: nowrap; }
+  .t2 td { padding: 4.5px 9px; }
+  .card .n { color: var(--teal); font-weight: 700; margin-right: 4px; }
+  .callout { margin-top: 10px; font-size: 12.5px; color: var(--red); font-weight: 700; line-height: 1.4; }
+  ul.b { list-style: none; font-size: 12.3px; line-height: 1.42; }
+  ul.b li { padding-left: 14px; position: relative; margin-bottom: 6px; }
+  ul.b li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; background: var(--teal); }
+  ul.b.r li::before { background: var(--red); }
+  .decision { background: var(--navy); color: #fff; padding: 13px 16px; margin-top: 12px; }
+  .decision h3 { font-size: 13.5px; color: #9fd8cc; margin-bottom: 6px; }
+  .decision ol { font-size: 12px; line-height: 1.45; padding-left: 17px; }
+  .chart-title { font-size: 12.5px; color: var(--ink2); margin-bottom: 4px; }
+  .legend { font-size: 11px; color: var(--ink2); display: flex; gap: 16px; margin-top: 4px; }
+  .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+</style>
+</head>
+<body>
+
+<!-- ============================ HOJA 1 ============================ -->
+<section class="page">
+  <div class="top"><span class="org">CIE S.A. &nbsp;/&nbsp; MAQUILA ECOSTAR &nbsp;/&nbsp; DICIEMBRE 2026</span><span class="conf">CONFIDENCIAL · USO INTERNO</span></div>
+  <h1>Ecostar es rentable, pero no cumple la cobertura de deuda ni un nivel de endeudamiento sostenible</h1>
+  <div class="sub">La revisión RV4 mejora la rentabilidad del caso base. La estructura sigue financiada casi solo con deuda.</div>
+
+  <div class="grid" style="grid-template-columns: 1.75fr 1fr;">
+    <div>
+      <h2>Indicadores medidos (USD)</h2>
+      <table>
+        <tr><th>Indicador</th><th>Referencia</th><th>Caso base 30/11 (RV0)</th><th>Revisión RV4</th></tr>
+        <tr><td>VAN del proyecto (tasa de corte 9,28%)</td><td class="ref">&gt; 0</td><td>5,17 M</td><td class="good">8,53 M</td></tr>
+        <tr><td>TIR del proyecto</td><td class="ref">&gt; 16,32% (Ke)</td><td>22,1%</td><td class="good">32,2%</td></tr>
+        <tr><td>Déficit máximo antes de financiamiento</td><td class="ref">—</td><td>6,35 M (jun-28)</td><td>5,78 M (ago-27)</td></tr>
+        <tr><td>Deuda financiera máxima</td><td class="ref">—</td><td>7,09 M</td><td>6,20 M</td></tr>
+        <tr><td>Intereses de préstamos 2026–2035</td><td class="ref">—</td><td>4,18 M</td><td>2,41 M</td></tr>
+        <tr><td>DSCR 2028 (flujo operativo / servicio de deuda)</td><td class="ref">≥ 1,20x</td><td class="bad">−0,07x</td><td class="bad">0,30x</td></tr>
+        <tr><td>DSCR 2029</td><td class="ref">≥ 1,20x</td><td class="bad">0,36x</td><td class="bad">0,88x</td></tr>
+        <tr><td>Primer año con DSCR ≥ 1,20x</td><td class="ref">2028</td><td class="bad">2032</td><td class="bad">2030</td></tr>
+        <tr><td>Deuda / capital aportado, cierre 2027</td><td class="ref">≤ 1,5x</td><td class="bad">33,5x</td><td class="bad">31,0x</td></tr>
+        <tr><td>Endeudamiento: deuda / (deuda + capital), 2027</td><td class="ref">≤ 60%</td><td class="bad">97%</td><td class="bad">97%</td></tr>
+      </table>
+      <p class="note">RV4 incorpora los ajustes del 25 y 26/11: cobro a 90 días, precio de caja 2027 +5%, ajustes de materia prima de cajas definidos con el socio y préstamos de corto plazo ajustados a la necesidad de caja. DSCR de 1,20x: referencia bancaria del modelo, a validar con el banco. Deuda/capital ≤ 1,5x y endeudamiento ≤ 60%: metas propuestas por Planificación Financiera.</p>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div style="font-size:15px;font-weight:700;margin-bottom:12px;">Capital frente a deuda</div>
+        <div class="big">USD 0,2 M</div>
+        <div class="cap">de capital aportado por los socios frente a USD 6,2 M de deuda máxima: cada dólar de capital sostiene 31 dólares de deuda.</div>
+        <hr>
+        <div class="mid">USD 1,09 M</div>
+        <div class="cap">de intereses entre 2027 y 2028 (USD 0,46 M y 0,63 M). En 2027 explican casi todo el resultado negativo de USD −0,49 M.</div>
+        <hr>
+        <div class="mid alert">DSCR &lt; 1,20x hasta 2029</div>
+        <div class="cap">El servicio de deuda supera el flujo operativo en 2027, 2028 y 2029.</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="txt" style="margin-top:14px;"><b>Por qué ocurre:</b> el arranque y el capital de trabajo (USD 2,9 M en 2027: cuentas por cobrar y stock de materia prima pagado a la entrega) se financian con préstamos de corto plazo que se renuevan. Con un capital tan bajo, el costo financiero absorbe el margen de los primeros años y el proyecto depende de que CIE y los bancos sigan financiando.</p>
+
+  <div class="foot"><span>Ecostar · Indicadores financieros y propuesta de aumento de capital · Base: Plan de Negocios RV0 y RV4 al 30/11/2026</span><span>1</span></div>
+</section>
+
+<!-- ============================ HOJA 2 ============================ -->
+<section class="page">
+  <div class="top"><span class="org">CIE S.A. &nbsp;/&nbsp; MAQUILA ECOSTAR</span><span class="conf">CONFIDENCIAL · USO INTERNO</span></div>
+  <h1>Para cumplir los indicadores se necesitan dos palancas: operación y capital</h1>
+  <div class="sub">La mejora operativa recupera la cobertura en 2029. El aporte de capital la adelanta a 2028 y ordena el endeudamiento.</div>
+
+  <div class="grid" style="grid-template-columns: 1fr 1.65fr;">
+    <div>
+      <h2>Qué tenemos que hacer</h2>
+      <div class="card"><b class="t"><span class="n">1</span>Ajustar el precio de las cajas</b>
+        <span>Según la formación de precios (hoja 1.11, margen objetivo de 10%): +25% en 2027, +22% en 2028 y +19% en 2029, bajando a +9% en 2035. Gabinetes sin cambio. Aporta USD 0,55 M de flujo en 2027 y 0,94 M en 2028.</span></div>
+      <div class="card"><b class="t"><span class="n">2</span>Cobrar en 60 días en lugar de 90</b>
+        <span>Desde 2027. Libera USD 0,55 M de caja en 2027 y reduce la deuda de corto plazo que financia las cuentas por cobrar.</span></div>
+      <div class="card"><b class="t"><span class="n">3</span>Aumentar el capital en USD 2,0 M</b>
+        <span>Aporte de los socios en enero de 2027. Se aplica primero a cancelar deuda de corto plazo y luego a prepagar el largo plazo. Lleva el capital aportado de USD 0,2 M a 2,2 M.</span></div>
+      <p class="callout">Solo la palanca 3 corrige el endeudamiento. Para el DSCR, en cambio, el precio de las cajas es imprescindible.</p>
+    </div>
+
+    <div>
+      <h2>Escenarios acordados con el CEO frente a la revisión RV4 (USD)</h2>
+      <table class="t2">
+        <tr><th>Indicador</th><th>Meta</th><th>Revisión RV4</th><th>Esc. 1: operativa (1+2)</th><th>Esc. 2: + capital (1+2+3)</th></tr>
+        <tr><td>Aporte adicional de capital</td><td class="ref"></td><td>—</td><td>—</td><td>2,00 M</td></tr>
+        <tr><td>DSCR 2028</td><td class="ref">≥ 1,20x</td><td class="bad">0,30x</td><td class="bad">1,05x</td><td class="good">1,29x</td></tr>
+        <tr><td>DSCR 2029</td><td class="ref">≥ 1,20x</td><td class="bad">0,88x</td><td class="good">2,77x</td><td class="good">Sin deuda</td></tr>
+        <tr><td>Deuda / capital aportado, 2027</td><td class="ref">≤ 1,5x</td><td class="bad">31,0x</td><td class="bad">25,5x</td><td class="good">1,32x</td></tr>
+        <tr><td>Deuda / capital aportado, 2028</td><td class="ref">≤ 1,5x</td><td class="bad">29,9x</td><td class="bad">18,4x</td><td class="good">0,57x</td></tr>
+        <tr><td>Deuda / (deuda + capital), 2027</td><td class="ref">≤ 60%</td><td class="bad">97%</td><td class="bad">96%</td><td class="good">57%</td></tr>
+        <tr><td>Deuda financiera al cierre de 2027</td><td class="ref"></td><td>6,20 M</td><td>5,10 M</td><td>2,90 M</td></tr>
+        <tr><td>Año en que se cancela la deuda</td><td class="ref"></td><td>2032</td><td>2030</td><td>2029</td></tr>
+        <tr class="strong"><td>Intereses de préstamos 2026–2035</td><td class="ref"></td><td>2,41 M</td><td>1,41 M</td><td>0,79 M</td></tr>
+        <tr><td>Resultado antes de IRE 2027</td><td class="ref"></td><td class="bad">−0,49 M</td><td>0,21 M</td><td>0,41 M</td></tr>
+        <tr><td>VAN / TIR del proyecto</td><td class="ref"></td><td>8,53 M / 32%</td><td>13,83 M / 51%</td><td>13,83 M / 51%</td></tr>
+        <tr><td>VAN / TIR del accionista (Ke 16,32%)</td><td class="ref"></td><td>4,17 M / 72%</td><td>6,21 M / 79%</td><td>5,33 M / 40%</td></tr>
+      </table>
+      <p class="note">DSCR 2027 negativo en todos los escenarios (−1,19x; −0,27x; −0,38x) por el arranque y el capital de trabajo: la cobertura se exige desde 2028. Cálculo con el motor de la hoja 1.12 de RV4 (el escenario 1 aplica las mismas mejoras sin aporte). El VAN del proyecto no depende del financiamiento: el capital cambia el costo financiero y el retorno del accionista.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Ecostar · Indicadores financieros y propuesta de aumento de capital · Base: Plan de Negocios RV4 al 30/11/2026</span><span>2</span></div>
+</section>
+
+<!-- ============================ HOJA 3 ============================ -->
+<section class="page">
+  <div class="top"><span class="org">CIE S.A. &nbsp;/&nbsp; MAQUILA ECOSTAR</span><span class="conf">CONFIDENCIAL · USO INTERNO</span></div>
+  <h1>Recomendación: aumentar el capital en USD 2,0 M en enero de 2027</h1>
+  <div class="sub">Junto con la mejora operativa, es el aporte que cumple la cobertura de 1,20x en 2028 y reduce la exposición financiera de CIE.</div>
+
+  <div class="grid" style="grid-template-columns: 1.05fr 1fr;">
+    <div>
+      <h2>Por qué USD 2,0 M</h2>
+      <div class="chart-title">DSCR 2028 según el aporte de capital, con la mejora operativa (precio de cajas + cobro a 60 días)</div>
+      <svg width="560" height="250" viewBox="0 0 560 250" role="img" aria-label="DSCR 2028 según aporte: 0 = 1,05x; 0,5 M = 1,09x; 1,0 M = 1,14x; 1,5 M = 1,18x; 2,0 M = 1,29x; 2,5 M = 1,50x. Meta 1,20x.">
+        <!-- eje: 0 a 1,6x en 200 px; base y=215 -->
+        <g font-family="Liberation Sans, Arial" font-size="11" fill="#666">
+          <line x1="50" y1="215" x2="550" y2="215" stroke="#bfc6cc"/>
+          <line x1="50" y1="152.5" x2="550" y2="152.5" stroke="#eef1f3"/><text x="42" y="156" text-anchor="end">0,5x</text>
+          <line x1="50" y1="90" x2="550" y2="90" stroke="#eef1f3"/><text x="42" y="94" text-anchor="end">1,0x</text>
+          <line x1="50" y1="27.5" x2="550" y2="27.5" stroke="#eef1f3"/><text x="42" y="31" text-anchor="end">1,5x</text>
+          <text x="42" y="219" text-anchor="end">0</text>
+        </g>
+        <!-- barras: ancho 50, paso 83 -->
+        <g>
+          <path d="M70,215 V87.75 a4,4 0 0 1 4,-4 h42 a4,4 0 0 1 4,4 V215 Z" fill="#84b9f3"/>
+          <path d="M153,215 V82.75 a4,4 0 0 1 4,-4 h42 a4,4 0 0 1 4,4 V215 Z" fill="#84b9f3"/>
+          <path d="M236,215 V76.5 a4,4 0 0 1 4,-4 h42 a4,4 0 0 1 4,4 V215 Z" fill="#84b9f3"/>
+          <path d="M319,215 V71.5 a4,4 0 0 1 4,-4 h42 a4,4 0 0 1 4,4 V215 Z" fill="#84b9f3"/>
+          <path d="M402,215 V57.75 a4,4 0 0 1 4,-4 h42 a4,4 0 0 1 4,4 V215 Z" fill="#257de0"/>
+          <path d="M485,215 V31.5 a4,4 0 0 1 4,-4 h42 a4,4 0 0 1 4,4 V215 Z" fill="#257de0"/>
+        </g>
+        <!-- meta 1,20x -->
+        <line x1="50" y1="65" x2="550" y2="65" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="54" y="59" text-anchor="start" font-family="Liberation Sans, Arial" font-size="11" font-weight="700" fill="#c62828">Meta 1,20x</text>
+        <g font-family="Liberation Sans, Arial" font-size="12" font-weight="700" fill="#191919" text-anchor="middle">
+          <text x="95" y="77.75">1,05x</text><text x="178" y="72.75">1,09x</text><text x="261" y="66.5">1,14x</text>
+          <text x="344" y="61">1,18x</text><text x="427" y="47.75">1,29x</text><text x="510" y="21.5">1,50x</text>
+        </g>
+        <g font-family="Liberation Sans, Arial" font-size="11.5" fill="#444" text-anchor="middle">
+          <text x="95" y="232">Sin aporte</text><text x="178" y="232">0,5 M</text><text x="261" y="232">1,0 M</text>
+          <text x="344" y="232">1,5 M</text><text x="427" y="232" font-weight="700" fill="#13293d">2,0 M</text><text x="510" y="232">2,5 M</text>
+        </g>
+        <text x="300" y="248" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="10.5" fill="#666">Aporte adicional de capital en enero de 2027 (USD)</text>
+      </svg>
+      <div class="legend"><span><i class="sw" style="background:#84b9f3"></i>No cumple la meta</span><span><i class="sw" style="background:#257de0"></i>Cumple la meta</span></div>
+      <table style="margin-top:10px;">
+        <tr><th>Aporte (USD)</th><th>Sin aporte</th><th>0,5 M</th><th>1,0 M</th><th>1,5 M</th><th>2,0 M</th><th>2,5 M</th></tr>
+        <tr><td>Endeudamiento 2027 (meta ≤ 60%)</td><td class="bad">96%</td><td class="bad">87%</td><td class="bad">77%</td><td class="bad">67%</td><td class="good">57%</td><td class="good">47%</td></tr>
+        <tr><td>Intereses 2026–2035</td><td>1,41 M</td><td>1,20 M</td><td>1,05 M</td><td>0,90 M</td><td>0,79 M</td><td>0,70 M</td></tr>
+        <tr><td>TIR del accionista</td><td>79%</td><td>60%</td><td>51%</td><td>45%</td><td>40%</td><td>37%</td></tr>
+      </table>
+      <p class="note">Con USD 1,5 M el DSCR 2028 queda en 1,18x y el endeudamiento en 67%: no alcanza. Por encima de USD 2,0 M, cada dólar adicional reduce menos el costo financiero y diluye más el retorno del socio.</p>
+    </div>
+
+    <div>
+      <h2>Impacto financiero del aporte (Esc. 2 frente a Esc. 1)</h2>
+      <ul class="b">
+        <li><b>Costo financiero:</b> USD 0,62 M menos de intereses (1,41 → 0,79 M); frente a la revisión RV4, USD 1,62 M menos.</li>
+        <li><b>Deuda:</b> al cierre de 2027 baja de USD 5,10 M a 2,90 M y se cancela en 2029, un año antes.</li>
+        <li><b>Accionista:</b> la TIR baja de 79% a 40% y el VAN de USD 6,21 M a 5,33 M, porque capital al 16,32% reemplaza deuda al 9%. Sigue muy por encima del costo del aporte: crea valor con menos riesgo.</li>
+      </ul>
+      <h2 style="margin-top:10px;">Riesgos y condiciones</h2>
+      <ul class="b r">
+        <li><b>El precio de las cajas es la palanca crítica.</b> Sin el ajuste, el aporte y la cobranza solo llevan el DSCR 2028 a 0,48x. Hay que confirmar con el cliente que acepta el precio antes de desembolsar el aporte.</li>
+        <li><b>2027 tiene flujo operativo negativo en todos los escenarios.</b> La deuda necesita gracia en 2027 y el covenant debe medirse desde 2028.</li>
+        <li><b>Estimación simplificada (hoja 1.12):</b> supone que el volumen no cae con la suba de precio y no recalcula dividendos ni IRE. Se debe cargar en el modelo completo antes de la decisión final.</li>
+      </ul>
+      <div class="decision">
+        <h3>Decisión que se solicita y próximos pasos</h3>
+        <ol>
+          <li>Aprobar el aporte de USD 2,0 M para enero de 2027, sujeto a confirmar el nuevo precio de cajas.</li>
+          <li>Comercial: negociar el precio de cajas y el cobro a 60 días en diciembre de 2026.</li>
+          <li>Finanzas: reestructurar la deuda con gracia en 2027 y DSCR ≥ 1,20x desde 2028, y definir cómo se atiende el préstamo de USD 3,0 M de CIE.</li>
+          <li>Designar al responsable de la operación para la independencia de CIE en enero de 2027.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Ecostar · Indicadores financieros y propuesta de aumento de capital · Base: Plan de Negocios RV4 al 30/11/2026</span><span>3</span></div>
+</section>
+
+</body>
+</html>
